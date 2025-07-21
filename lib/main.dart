@@ -1,7 +1,10 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:login/firebase_options.dart';
 
-void main() {
+void main() async {
   runApp(const MainApp());
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }
 
 class MainApp extends StatefulWidget {
@@ -177,13 +180,18 @@ class _MainAppState extends State<MainApp> {
                           ),
                         ),
                         SizedBox(height: 20),
-                        Row(
-                          children: [
-                            Image.asset(
-                              "assets/images/google.png",
-                              fit: BoxFit.cover,
-                            ),
-                          ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 90),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Image.asset("assets/images/Facebook.png"),
+                              Image.asset("assets/images/apple.png"),
+                              Image.asset(
+                                "assets/images/google.png",
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "38438329805",
+    "project_id": "login-cc2da",
+    "storage_bucket": "login-cc2da.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:38438329805:android:1cbe436de5ace0b647f884",
+        "android_client_info": {
+          "package_name": "com.example.login"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMV8fRqAmFXZCdxuzS3-nFCbj_l97rfzA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
