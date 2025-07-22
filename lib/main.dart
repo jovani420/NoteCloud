@@ -1,6 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:login/firebase_options.dart';
+import 'package:login/screens/screen_main.dart';
+import 'package:login/services/google_auth.dart';
 
 void main() async {
   runApp(const MainApp());
@@ -15,6 +17,11 @@ class MainApp extends StatefulWidget {
 }
 
 class _MainAppState extends State<MainApp> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
   final _globalKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -27,7 +34,7 @@ class _MainAppState extends State<MainApp> {
         body: Center(
           child: SizedBox(
             width: 320,
-            height: 624.49,
+            height: 800,
             child: Column(
               children: [
                 SizedBox(
@@ -185,10 +192,29 @@ class _MainAppState extends State<MainApp> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Image.asset("assets/images/Facebook.png"),
-                              Image.asset("assets/images/apple.png"),
-                              Image.asset(
-                                "assets/images/google.png",
+                              GestureDetector(
+                                child: Image.asset(
+                                  "assets/images/Facebook.png",
+                                ),
+                              ),
+                              GestureDetector(
+                                child: Image.asset("assets/images/apple.png"),
+                              ),
+                              GestureDetector(
+                                onTap: () async {
+                                  bool result = await GoogleAuth()
+                                      .signInWithGoogle();
+
+                                  if (result) {
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => ScreenMain(),
+                                      ),
+                                    );
+                                  }
+                                },
+                                child: Image.asset("assets/images/google.png"),
                               ),
                             ],
                           ),
