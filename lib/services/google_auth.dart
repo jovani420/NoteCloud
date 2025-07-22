@@ -24,6 +24,7 @@ class GoogleAuth {
 
       await _auth.signInWithCredential(authCredential);
       return true;
+      
     } on FirebaseAuthException catch (e) {
       print(e);
     }
