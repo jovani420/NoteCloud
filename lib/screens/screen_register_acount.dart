@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:login/screens/screen_login.dart';
+import 'package:login/services/email_auth.dart';
 
 class ScreenRegisterAcount extends StatefulWidget {
   const ScreenRegisterAcount({super.key});
@@ -16,6 +17,8 @@ class _ScreenRegisterAcountState extends State<ScreenRegisterAcount> {
   final confirmPasswordController = TextEditingController();
   bool _passwordVisible = false;
   bool _confirmPasswordVisible = false;
+  String? errorMessage;
+  bool endClean = false;
 
   @override
   void dispose() {
@@ -24,11 +27,6 @@ class _ScreenRegisterAcountState extends State<ScreenRegisterAcount> {
     passwordController.dispose();
     confirmPasswordController.dispose();
     super.dispose();
-  }
-
-  Future<void> cleanValidator() async {
-   await Future.delayed(Duration(seconds: 4));
-    _globalKey.currentState!.reset();
   }
 
   @override
@@ -235,10 +233,34 @@ class _ScreenRegisterAcountState extends State<ScreenRegisterAcount> {
                       ),
                     ),
                   ),
+                  SizedBox(height: 25),
                   GestureDetector(
-                    onTap: () {
-                      if (_globalKey.currentState!.validate()) ;
-                      cleanValidator();
+                    onTap: () async {
+                      if (_globalKey.currentState!.validate()) {
+                        final userCredential = await EmailAuth()
+                            .signUpWithEmailAndPassword(
+                              emailController.text,
+                              passwordController.text,
+                              nameController.text,
+                            );
+
+                        if (userCredential == null) {
+                          setState(() {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Mensaje usando Builder'),
+                              ),
+                            );
+                          });
+                        } else {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ScreenLogin(),
+                            ),
+                          );
+                        }
+                      }
                     },
                     child: Container(
                       height: 53,
@@ -247,10 +269,10 @@ class _ScreenRegisterAcountState extends State<ScreenRegisterAcount> {
                         boxShadow: [
                           BoxShadow(
                             color: Color(0x3F000000),
-                                  blurRadius: 26,
-                                  offset: Offset(0, 4),
-                                  spreadRadius: 0,
-                          )
+                            blurRadius: 26,
+                            offset: Offset(0, 4),
+                            spreadRadius: 0,
+                          ),
                         ],
                         color: Color.fromRGBO(255, 67, 42, 1),
                         borderRadius: BorderRadius.circular(32),

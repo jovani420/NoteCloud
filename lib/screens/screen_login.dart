@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:login/screens/screen_main.dart';
 import 'package:login/screens/screen_register_acount.dart';
+import 'package:login/services/email_auth.dart';
 import 'package:login/services/google_auth.dart';
 
 class ScreenLogin extends StatefulWidget {
@@ -23,10 +24,6 @@ class _ScreenLoginState extends State<ScreenLogin> {
     super.dispose();
   }
 
-  Future<void> liberarEspacio() async {
-    await Future.delayed(Duration(seconds: 4));
-    _globalKey.currentState!.reset();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -170,9 +167,15 @@ class _ScreenLoginState extends State<ScreenLogin> {
                         ),
                         SizedBox(height: 60),
                         GestureDetector(
-                          onTap: () {
-                            if (_globalKey.currentState!.validate()) {}
-                            liberarEspacio();
+                          onTap: () async{
+                            if (_globalKey.currentState!.validate()) {
+                              final auth = await EmailAuth().signInWithEmailAndPassword(emailController.text, passwordController.text);       
+                                  if (auth == null){
+
+                                  } else {
+                                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ScreenMain()));
+                                  }
+                            }
                           },
                           child: Container(
                             width: 318.52,
@@ -215,27 +218,20 @@ class _ScreenLoginState extends State<ScreenLogin> {
                               ),
                               SizedBox(height: 10),
                               SizedBox(
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 90),
                                   child: Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.center,
                                     children: [
-                                      GestureDetector(
-                                        child: Image.asset(
-                                          "assets/images/Facebook.png",
-                                        ),
-                                      ),
                                       GestureDetector(
                                         child: Image.asset(
                                           "assets/images/apple.png",
                                         ),
                                       ),
+                                      SizedBox(width: 15),
                                       GestureDetector(
                                         onTap: () async {
                                           bool result = await GoogleAuth()
                                               .signInWithGoogle();
-
                                           if (result) {
                                             Navigator.pushReplacement(
                                               context,
@@ -253,7 +249,6 @@ class _ScreenLoginState extends State<ScreenLogin> {
                                     ],
                                   ),
                                 ),
-                              ),
                             ],
                           ),
                         ),
