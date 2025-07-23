@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:login/screens/screen_login.dart';
 
 class ScreenRegisterAcount extends StatefulWidget {
   const ScreenRegisterAcount({super.key});
@@ -13,6 +14,8 @@ class _ScreenRegisterAcountState extends State<ScreenRegisterAcount> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
+  bool _passwordVisible = false;
+  bool _confirmPasswordVisible = false;
 
   @override
   void dispose() {
@@ -23,171 +26,249 @@ class _ScreenRegisterAcountState extends State<ScreenRegisterAcount> {
     super.dispose();
   }
 
+  Future<void> cleanValidator() async {
+   await Future.delayed(Duration(seconds: 4));
+    _globalKey.currentState!.reset();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
-        drawerEnableOpenDragGesture: false,
         appBar: AppBar(),
         body: Center(
-          child: SizedBox(
-            width: 341,
-            height: 800,
-            child: Column(
-              children: [
-                SizedBox(
-                  width: 341,
-                  height: 121,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Registrarse",
-                        style: TextStyle(
-                          fontFamily: "poppins_medium",
-                          fontSize: 30,
-                        ),
-                      ),
-                      SizedBox(height: 20),
-                      Text(
-                        "Si te encuntras ya registrado",
-                        style: TextStyle(
-                          fontFamily: "poppins_Regular",
-                          fontSize: 16,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            "Tu puedes ",
-                            style: TextStyle(
-                              fontFamily: "poppins_Regular",
-                              fontSize: 16,
-                            ),
-                          ),
-                          SizedBox(width: 7),
-                          Text(
-                            "Iniciar sección",
-                            style: TextStyle(
-                              fontFamily: "poppins_semi_bold",
-                              fontSize: 16,
-                              color: Color.fromRGBO(255, 67, 42, 1),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 400,
-                  child: Form(
-                    key: _globalKey,
+          child: SingleChildScrollView(
+            child: SizedBox(
+              width: 341,
+              height: 800,
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: 341,
+                    height: 121,
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TextFormField(
-                          controller: emailController,
-                          decoration: InputDecoration(
-                            prefixIcon: Icon(Icons.email),
-                            hintText: "Ingrese su correo",
-                            hintStyle: TextStyle(
-                              fontFamily: "poppins_regular",
-                              fontSize: 16,
-                            ),
-                            focusedBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Color.fromRGBO(255, 67, 42, 1),
-                              ),
-                            ),
+                        Text(
+                          "Registrarse",
+                          style: TextStyle(
+                            fontFamily: "poppins_medium",
+                            fontSize: 30,
                           ),
-                          validator: (email) {
-                            if (email == null || email.isEmpty) {
-                              "El campo está vacio";
-                            } else if (!RegExp(
-                              r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$',
-                            ).hasMatch(email)) {
-                              return "Ingrese un correo válido";
-                            }
-                            return null;
-                          },
                         ),
-                        TextFormField(
-                          controller: nameController,
-                          decoration: InputDecoration(
-                            hintText: "Ingrese su nombre usuario",
-                            hintStyle: TextStyle(
-                              fontFamily: "poppins_regular",
-                              fontSize: 16,
-                            ),
-                            prefixIcon: Icon(Icons.person),
-                            focusedBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Color.fromRGBO(255, 67, 42, 1),
-                              ),
-                            ),
+                        SizedBox(height: 20),
+                        Text(
+                          "Si te encuntras ya registrado",
+                          style: TextStyle(
+                            fontFamily: "poppins_Regular",
+                            fontSize: 16,
                           ),
-                          validator: (user) {
-                            if (user == null || user.isEmpty) {
-                              return "El campo esta vacio";
-                            } else if (user.length <= 6) {
-                              return "Debe contener más 6 caracteres";
-                            } else if (user.length >= 14) {
-                              return "Debe contener menos de 14 caracteres";
-                            }
-                            return null;
-                          },
                         ),
-                        TextFormField(
-                          controller: passwordController,
-                          decoration: InputDecoration(
-                            prefixIcon: Icon(Icons.lock),
-                            focusedBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Color.fromRGBO(255, 67, 42, 1),
+                        Row(
+                          children: [
+                            Text(
+                              "Tu puedes ",
+                              style: TextStyle(
+                                fontFamily: "poppins_Regular",
+                                fontSize: 16,
                               ),
                             ),
-                            hintText: "Ingrese la contraseña",
-                            hintStyle: TextStyle(
-                              fontFamily: "poppins_regular",
-                              fontSize: 16,
-                            ),
-                          ),
-                          validator: (password) {
-                            if (password == null || password.isEmpty) {
-                              return "El campo está vacio";
-                            } else if (password.length <= 6) {
-                              return "Debe tener más de 6 caracteres";
-                            }
-                          },
-                        ),
-                        TextFormField(
-                          controller: passwordController,
-                          decoration: InputDecoration(
-                            prefixIcon: Icon(Icons.lock),
-                            focusedBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Color.fromRGBO(255, 67, 42, 1),
+                            SizedBox(width: 7),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => ScreenLogin(),
+                                  ),
+                                );
+                              },
+                              child: Text(
+                                "Iniciar sección",
+                                style: TextStyle(
+                                  fontFamily: "poppins_semi_bold",
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color.fromRGBO(255, 67, 42, 1),
+                                ),
                               ),
                             ),
-                            hintText: "Vuelva ingresar la contraseña",
-                            hintStyle: TextStyle(
-                              fontFamily: "poppins_regular",
-                              fontSize: 16,
-                            ),
-                          ),
-                          validator: (password) {
-                            if (password == null || password.isEmpty) {
-                              return "El campo está vacio";
-                            } else if (password.length <= 6) {
-                              return "Debe tener más de 6 caracteres";
-                            }
-                          },
+                          ],
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                  SizedBox(height: 15),
+                  SizedBox(
+                    height: 400,
+                    width: 320,
+                    child: Form(
+                      key: _globalKey,
+                      child: Column(
+                        children: [
+                          TextFormField(
+                            controller: emailController,
+                            decoration: InputDecoration(
+                              prefixIcon: Icon(Icons.email),
+                              hintText: "Ingrese su correo",
+                              hintStyle: TextStyle(
+                                fontFamily: "poppins_regular",
+                                fontSize: 16,
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Color.fromRGBO(255, 67, 42, 1),
+                                ),
+                              ),
+                            ),
+                            validator: (email) {
+                              if (email == null || email.isEmpty) {
+                                "El campo está vacio";
+                              } else if (!RegExp(
+                                r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$',
+                              ).hasMatch(email)) {
+                                return "Ingrese un correo válido";
+                              }
+                              return null;
+                            },
+                          ),
+                          SizedBox(height: 40),
+                          TextFormField(
+                            controller: nameController,
+                            decoration: InputDecoration(
+                              hintText: "Ingrese su nombre usuario",
+                              hintStyle: TextStyle(
+                                fontFamily: "poppins_regular",
+                                fontSize: 16,
+                              ),
+                              prefixIcon: Icon(Icons.person),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Color.fromRGBO(255, 67, 42, 1),
+                                ),
+                              ),
+                            ),
+                            validator: (user) {
+                              if (user == null || user.isEmpty) {
+                                return "El campo esta vacio";
+                              } else if (user.length <= 6) {
+                                return "Debe contener más 6 caracteres";
+                              } else if (user.length >= 14) {
+                                return "Debe contener menos de 14 caracteres";
+                              }
+                              return null;
+                            },
+                          ),
+                          SizedBox(height: 40),
+                          TextFormField(
+                            controller: passwordController,
+                            obscureText: _passwordVisible ? false : true,
+                            decoration: InputDecoration(
+                              prefixIcon: Icon(Icons.lock),
+                              suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    _passwordVisible = !_passwordVisible;
+                                  });
+                                },
+                                icon: _passwordVisible
+                                    ? Icon(Icons.remove_red_eye)
+                                    : Icon(Icons.visibility_off),
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Color.fromRGBO(255, 67, 42, 1),
+                                ),
+                              ),
+                              hintText: "Ingrese la contraseña",
+                              hintStyle: TextStyle(
+                                fontFamily: "poppins_regular",
+                                fontSize: 16,
+                              ),
+                            ),
+                            validator: (password) {
+                              if (password == null || password.isEmpty) {
+                                return "El campo está vacio";
+                              } else if (password.length <= 6) {
+                                return "Debe tener más de 6 carSizedBox(height: 15),acteres";
+                              }
+                            },
+                          ),
+                          SizedBox(height: 40),
+                          TextFormField(
+                            controller: confirmPasswordController,
+                            obscureText: _confirmPasswordVisible ? false : true,
+                            decoration: InputDecoration(
+                              suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    _confirmPasswordVisible =
+                                        !_confirmPasswordVisible;
+                                  });
+                                },
+                                icon: _confirmPasswordVisible
+                                    ? Icon(Icons.remove_red_eye)
+                                    : Icon(Icons.visibility_off),
+                              ),
+                              prefixIcon: Icon(Icons.lock),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Color.fromRGBO(255, 67, 42, 1),
+                                ),
+                              ),
+                              hintText: "Vuelva ingresar la contraseña",
+                              hintStyle: TextStyle(
+                                fontFamily: "poppins_regular",
+                                fontSize: 16,
+                              ),
+                            ),
+                            validator: (password) {
+                              if (password == null || password.isEmpty) {
+                                return "El campo está vacio";
+                              } else if (password.length <= 6) {
+                                return "Debe tener más de 6 caracteres";
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      if (_globalKey.currentState!.validate()) ;
+                      cleanValidator();
+                    },
+                    child: Container(
+                      height: 53,
+                      width: 319.26,
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0x3F000000),
+                                  blurRadius: 26,
+                                  offset: Offset(0, 4),
+                                  spreadRadius: 0,
+                          )
+                        ],
+                        color: Color.fromRGBO(255, 67, 42, 1),
+                        borderRadius: BorderRadius.circular(32),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "Registrar",
+                          style: TextStyle(
+                            color: Color.fromRGBO(255, 255, 255, 1),
+                            fontSize: 17,
+                            fontFamily: "poppins_medium",
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

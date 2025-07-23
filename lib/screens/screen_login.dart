@@ -11,11 +11,10 @@ class ScreenLogin extends StatefulWidget {
 }
 
 class _ScreenLoginState extends State<ScreenLogin> {
-
-
   final _globalKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  bool _passwordVisible = false;
 
   @override
   void dispose() {
@@ -37,7 +36,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
         child: SingleChildScrollView(
           child: SizedBox(
             width: 320,
-            height: 900,
+            height: 800,
             child: Column(
               children: [
                 SizedBox(
@@ -75,7 +74,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
 
                           GestureDetector(
                             onTap: () {
-                              Navigator.push(
+                              Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => ScreenRegisterAcount(),
@@ -136,8 +135,18 @@ class _ScreenLoginState extends State<ScreenLogin> {
                         SizedBox(height: 40),
                         TextFormField(
                           controller: passwordController,
-                          obscureText: true,
+                          obscureText: _passwordVisible ? false : true,
                           decoration: InputDecoration(
+                            suffixIcon: IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  _passwordVisible = !_passwordVisible;
+                                });
+                              },
+                              icon: _passwordVisible
+                                  ? Icon(Icons.remove_red_eye)
+                                  : Icon(Icons.visibility_off),
+                            ),
                             prefixIcon: Icon(Icons.lock),
                             hintText: "Ingrese su contraseña",
                             hintStyle: TextStyle(
@@ -192,44 +201,58 @@ class _ScreenLoginState extends State<ScreenLogin> {
                             ),
                           ),
                         ),
-                        SizedBox(height: 50),
-                        Text(
-                          "O continuar con",
-                          style: TextStyle(
-                            fontFamily: "poppins_medium",
-                            color: Color.fromRGBO(181, 181, 181, 1),
-                            fontSize: 16,
-                          ),
-                        ),
-                        SizedBox(height: 20),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 90),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        SizedBox(height: 30),
+                        SizedBox(
+                          child: Column(
                             children: [
-                              GestureDetector(
-                                child: Image.asset(
-                                  "assets/images/Facebook.png",
+                              Text(
+                                "O continuar con",
+                                style: TextStyle(
+                                  fontFamily: "poppins_medium",
+                                  color: Color.fromRGBO(181, 181, 181, 1),
+                                  fontSize: 16,
                                 ),
                               ),
-                              GestureDetector(
-                                child: Image.asset("assets/images/apple.png"),
-                              ),
-                              GestureDetector(
-                                onTap: () async {
-                                  bool result = await GoogleAuth()
-                                      .signInWithGoogle();
-
-                                  if (result) {
-                                    Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => ScreenMain(),
+                              SizedBox(height: 10),
+                              SizedBox(
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 90),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      GestureDetector(
+                                        child: Image.asset(
+                                          "assets/images/Facebook.png",
+                                        ),
                                       ),
-                                    );
-                                  }
-                                },
-                                child: Image.asset("assets/images/google.png"),
+                                      GestureDetector(
+                                        child: Image.asset(
+                                          "assets/images/apple.png",
+                                        ),
+                                      ),
+                                      GestureDetector(
+                                        onTap: () async {
+                                          bool result = await GoogleAuth()
+                                              .signInWithGoogle();
+
+                                          if (result) {
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    ScreenMain(),
+                                              ),
+                                            );
+                                          }
+                                        },
+                                        child: Image.asset(
+                                          "assets/images/google.png",
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ],
                           ),
