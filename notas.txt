@@ -1,0 +1,6 @@
+<uses-permission android:name="android.permission.camera"/>
+<uses-permission android:name="android.permission.WRITTE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-feature android:name="android.hardware.camera"/>
