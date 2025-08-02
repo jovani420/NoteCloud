@@ -12,8 +12,11 @@ class EmailAuth {
     String password,
     String name,
   ) async {
+  
+
     try {
-      UserCredential userCredential = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+      UserCredential userCredential = await _auth
+          .createUserWithEmailAndPassword(email: email, password: password);
 
       await userCredential.user?.updateDisplayName(name);
 
@@ -34,7 +37,15 @@ class EmailAuth {
   Future<UserCredential?> signInWithEmailAndPassword(
     String email,
     String password,
+    bool recodarPassword
   ) async {
+
+if (recodarPassword){
+ await _auth.setPersistence(Persistence.LOCAL);
+}else{
+  await _auth.setPersistence(Persistence.SESSION);
+}
+
     try {
       UserCredential userCredential = await _auth.signInWithEmailAndPassword(
         email: email,
