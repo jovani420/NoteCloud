@@ -37,14 +37,9 @@ class EmailAuth {
   Future<UserCredential?> signInWithEmailAndPassword(
     String email,
     String password,
-    bool recodarPassword
   ) async {
 
-if (recodarPassword){
- await _auth.setPersistence(Persistence.LOCAL);
-}else{
-  await _auth.setPersistence(Persistence.SESSION);
-}
+
 
     try {
       UserCredential userCredential = await _auth.signInWithEmailAndPassword(

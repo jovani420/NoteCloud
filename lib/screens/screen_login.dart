@@ -245,7 +245,6 @@ class _ScreenLoginState extends State<ScreenLogin> {
                                       .signInWithEmailAndPassword(
                                         emailController.text,
                                         passwordController.text,
-                                        rememberPassword,
                                       );
                                   if (auth == null) {
                                   } else {
