@@ -1,6 +1,10 @@
-import 'dart:math';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:login/screens/Screen_account.dart';
+import 'package:login/screens/Screen_camera.dart';
+import 'package:login/screens/Screen_home.dart';
+import 'package:login/services/camera_service.dart';
 
 class ScreenMain extends StatefulWidget {
   const ScreenMain({super.key});
@@ -10,68 +14,22 @@ class ScreenMain extends StatefulWidget {
 }
 
 class _ScreenMainState extends State<ScreenMain> {
-  int _selectedIndex = 0;
+  int _selectedIndex = 1;
 
-  static final List<Widget> _widgetOptions = <Widget>[
-    const Center(
-      child: Text(
-        'Pantalla de Inicio',
-        style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-      ),
-    ),
-    Center(
 
-      child: SafeArea(
-        minimum: const EdgeInsets.only(top: 80),
-        child: SizedBox(
-         child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: SizedBox(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: (){
-      
-                    },
-                    child: Container(
-                      child: Icon(Icons.arrow_back),
-                    ),
-                  ),
-                  const Text("Analisis de alimento"),
-                  GestureDetector(
-                    onTap: (){
-              
-                    },
-                    child: Container(
-                      child: Icon(Icons.settings),
-                    ),
-                  ),
-                ],
-              ),
-                        ),
-            )],
-         ),
-      ))
-    ),
-    const Center(
-      child: Text(
-        'Pantalla de Mensajes',
-        style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-      ),
-    ),
+
+  final List<Widget> _widgetOptions = <Widget>[
+    const ScreenHome(),
+    const ScreenCamera(),
+    const ScreenAccount()
   ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: _widgetOptions.elementAt(_selectedIndex),
-
       bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          
-        ),
+        decoration: BoxDecoration(),
         child: ClipRRect(
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(40.0),
