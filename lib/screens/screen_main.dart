@@ -1,10 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:login/screens/Screen_account.dart';
 import 'package:login/screens/Screen_camera.dart';
 import 'package:login/screens/Screen_home.dart';
-import 'package:login/services/camera_service.dart';
 
 class ScreenMain extends StatefulWidget {
   const ScreenMain({super.key});
