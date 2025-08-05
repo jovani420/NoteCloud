@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:login/services/gemini_api.dart';
 
 class ScreenCamera extends StatefulWidget {
@@ -16,6 +16,7 @@ class _ScreenCameraState extends State<ScreenCamera> {
   late CameraController cameraController;
   late Future<void> _initializeControllerFuture;
   bool isLoading = false;
+  File? _selectedImage;
 
   @override
   void initState() {
@@ -44,7 +45,7 @@ class _ScreenCameraState extends State<ScreenCamera> {
 
       // 3. Crear una instancia de la API y enviar la foto
       final geminiApi = GeminiApi();
-      
+
       final Map<String, dynamic> infoNutricional = await geminiApi
           .obtenerInfoNutricionalEnJson(imageFile);
 
@@ -96,6 +97,17 @@ class _ScreenCameraState extends State<ScreenCamera> {
       // 5. Desactivar el estado de carga
       setState(() {
         isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _pickImageFromGallery() async {
+    final pickedFile = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+    );
+    if (pickedFile != null) {
+      setState(() {
+        _selectedImage = File(pickedFile.path);
       });
     }
   }
@@ -159,11 +171,27 @@ class _ScreenCameraState extends State<ScreenCamera> {
                   child: Padding(
                     padding: const EdgeInsets.all(20.0),
                     child: FloatingActionButton(
-                      onPressed: () async{
+                      onPressed: () async {
                         // Lógica para tomar una foto.
                         await _takePicture();
                       },
                       child: Icon(Icons.camera_alt),
+                    ),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: GestureDetector(
+                      onTap: () async {
+                        await _pickImageFromGallery();
+                      },
+                      child: Container(
+                        width: 50,
+                        height: 50,
+                        child: _selectedImage != null ? Image.file(_selectedImage!, fit: BoxFit.cover,) : Icon(Icons.image),
+                      ),
                     ),
                   ),
                 ),
