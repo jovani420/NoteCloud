@@ -17,6 +17,7 @@ class _ScreenCameraState extends State<ScreenCamera> {
   late Future<void> _initializeControllerFuture;
   bool isLoading = false;
   File? _selectedImage;
+  final geminiApi = GeminiApi();
 
   @override
   void initState() {
@@ -44,7 +45,6 @@ class _ScreenCameraState extends State<ScreenCamera> {
       final File imageFile = File(image.path);
 
       // 3. Crear una instancia de la API y enviar la foto
-      final geminiApi = GeminiApi();
 
       final Map<String, dynamic> infoNutricional = await geminiApi
           .obtenerInfoNutricionalEnJson(imageFile);
@@ -101,6 +101,7 @@ class _ScreenCameraState extends State<ScreenCamera> {
     }
   }
 
+
   Future<void> _pickImageFromGallery() async {
     final pickedFile = await ImagePicker().pickImage(
       source: ImageSource.gallery,
@@ -109,6 +110,49 @@ class _ScreenCameraState extends State<ScreenCamera> {
       setState(() {
         _selectedImage = File(pickedFile.path);
       });
+    }
+     final Map<String, dynamic> infoNutricional = await geminiApi
+        .obtenerInfoNutricionalEnJson(_selectedImage!);
+
+    // 4. Manejar la respuesta
+    if (infoNutricional.isNotEmpty) {
+      // Mostrar la información en una alerta
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Análisis nutricional'),
+          content: Text(
+            'Calorías: ${infoNutricional['calorias'] ?? 'N/A'} kcal\n'
+            'Proteínas: ${infoNutricional['proteinas_g'] ?? 'N/A'} g\n'
+            'Carbohidratos: ${infoNutricional['carbohidratos_g'] ?? 'N/A'} g\n'
+            'Grasas: ${infoNutricional['grasas_g'] ?? 'N/A'} g\n'
+            'Descripción: ${infoNutricional['descripcion'] ?? 'N/A'}',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cerrar'),
+            ),
+          ],
+        ),
+      );
+    } else {
+      // Manejar el caso de que la respuesta esté vacía
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Error'),
+          content: const Text(
+            'No se pudo obtener la información nutricional. Por favor, intente de nuevo.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cerrar'),
+            ),
+          ],
+        ),
+      );
     }
   }
 
@@ -184,8 +228,8 @@ class _ScreenCameraState extends State<ScreenCamera> {
                   child: Padding(
                     padding: const EdgeInsets.all(20.0),
                     child: GestureDetector(
-                      onTap: () async {
-                        await _pickImageFromGallery();
+                      onTap: () {
+                        _pickImageFromGallery();
                       },
                       child: Container(
                         decoration: BoxDecoration(color: Colors.white),
