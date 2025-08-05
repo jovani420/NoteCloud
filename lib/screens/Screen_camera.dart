@@ -188,9 +188,12 @@ class _ScreenCameraState extends State<ScreenCamera> {
                         await _pickImageFromGallery();
                       },
                       child: Container(
+                        decoration: BoxDecoration(color: Colors.white),
                         width: 50,
                         height: 50,
-                        child: _selectedImage != null ? Image.file(_selectedImage!, fit: BoxFit.cover,) : Icon(Icons.image),
+                        child: _selectedImage != null
+                            ? Image.file(_selectedImage!, fit: BoxFit.cover)
+                            : Icon(Icons.image),
                       ),
                     ),
                   ),
