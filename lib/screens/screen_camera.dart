@@ -1,8 +1,8 @@
 import 'dart:io';
-
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:login/screens/screen_details_food.dart';
 import 'package:login/services/gemini_api.dart';
 
 class ScreenCamera extends StatefulWidget {
@@ -42,53 +42,14 @@ class _ScreenCameraState extends State<ScreenCamera> {
       final XFile image = await cameraController.takePicture();
 
       // Convertir XFile a File para la API de Gemini
-      final File imageFile = File(image.path);
+      _selectedImage = File(image.path);
 
-      // 3. Crear una instancia de la API y enviar la foto
-
-      final Map<String, dynamic> infoNutricional = await geminiApi
-          .obtenerInfoNutricionalEnJson(imageFile);
-
-      // 4. Manejar la respuesta
-      if (infoNutricional.isNotEmpty) {
-        // Mostrar la información en una alerta
-        showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Análisis nutricional'),
-            content: Text(
-              'Calorías: ${infoNutricional['calorias'] ?? 'N/A'} kcal\n'
-              'Proteínas: ${infoNutricional['proteinas_g'] ?? 'N/A'} g\n'
-              'Carbohidratos: ${infoNutricional['carbohidratos_g'] ?? 'N/A'} g\n'
-              'Grasas: ${infoNutricional['grasas_g'] ?? 'N/A'} g\n'
-              'Descripción: ${infoNutricional['descripcion'] ?? 'N/A'}',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cerrar'),
-              ),
-            ],
-          ),
-        );
-      } else {
-        // Manejar el caso de que la respuesta esté vacía
-        showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Error'),
-            content: const Text(
-              'No se pudo obtener la información nutricional. Por favor, intente de nuevo.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cerrar'),
-              ),
-            ],
-          ),
-        );
-      }
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ScreenDetailsFood(imageFile: _selectedImage!),
+        ),
+      );
     } on CameraException catch (e) {
       print('Error de cámara: $e');
     } catch (e) {
@@ -101,58 +62,22 @@ class _ScreenCameraState extends State<ScreenCamera> {
     }
   }
 
-
   Future<void> _pickImageFromGallery() async {
+    //Acede a galeria y almacena fotografia de la misma
     final pickedFile = await ImagePicker().pickImage(
       source: ImageSource.gallery,
     );
     if (pickedFile != null) {
+      //La fotografia de convierte de xfile a file
       setState(() {
         _selectedImage = File(pickedFile.path);
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ScreenDetailsFood(imageFile: _selectedImage!),
+          ),
+        );
       });
-    }
-     final Map<String, dynamic> infoNutricional = await geminiApi
-        .obtenerInfoNutricionalEnJson(_selectedImage!);
-
-    // 4. Manejar la respuesta
-    if (infoNutricional.isNotEmpty) {
-      // Mostrar la información en una alerta
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Análisis nutricional'),
-          content: Text(
-            'Calorías: ${infoNutricional['calorias'] ?? 'N/A'} kcal\n'
-            'Proteínas: ${infoNutricional['proteinas_g'] ?? 'N/A'} g\n'
-            'Carbohidratos: ${infoNutricional['carbohidratos_g'] ?? 'N/A'} g\n'
-            'Grasas: ${infoNutricional['grasas_g'] ?? 'N/A'} g\n'
-            'Descripción: ${infoNutricional['descripcion'] ?? 'N/A'}',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cerrar'),
-            ),
-          ],
-        ),
-      );
-    } else {
-      // Manejar el caso de que la respuesta esté vacía
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Error'),
-          content: const Text(
-            'No se pudo obtener la información nutricional. Por favor, intente de nuevo.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cerrar'),
-            ),
-          ],
-        ),
-      );
     }
   }
 
@@ -172,6 +97,7 @@ class _ScreenCameraState extends State<ScreenCamera> {
             return Stack(
               children: <Widget>[
                 Positioned.fill(child: CameraPreview(cameraController)),
+
                 SafeArea(
                   minimum: const EdgeInsets.only(top: 50),
                   child: Padding(
@@ -180,14 +106,17 @@ class _ScreenCameraState extends State<ScreenCamera> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Container(
-                            height: 50,
-                            width: 50,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              color: Colors.white,
+                          GestureDetector(
+                            onTap: () {},
+                            child: Container(
+                              height: 50,
+                              width: 50,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20),
+                                color: Colors.white,
+                              ),
+                              child: Icon(Icons.arrow_back_ios),
                             ),
-                            child: Icon(Icons.arrow_back_ios),
                           ),
                           Text(
                             "Analizando alimento",
@@ -214,12 +143,30 @@ class _ScreenCameraState extends State<ScreenCamera> {
                   alignment: Alignment.bottomCenter,
                   child: Padding(
                     padding: const EdgeInsets.all(20.0),
-                    child: FloatingActionButton(
-                      onPressed: () async {
+                    child: GestureDetector(
+                      onTap: () async {
                         // Lógica para tomar una foto.
                         await _takePicture();
                       },
-                      child: Icon(Icons.camera_alt),
+                      child: Container(
+                        height: 55,
+                        width: 55,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(50),
+                          border: Border.all(
+                            width: 2,
+                            color: Color.fromRGBO(255, 67, 42, 1),
+                          ),
+                          color: Colors.white,
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.camera,
+                            color: Color.fromRGBO(255, 67, 42, 1),
+                            size: 50,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -228,8 +175,8 @@ class _ScreenCameraState extends State<ScreenCamera> {
                   child: Padding(
                     padding: const EdgeInsets.all(20.0),
                     child: GestureDetector(
-                      onTap: () {
-                        _pickImageFromGallery();
+                      onTap: () async {
+                        await _pickImageFromGallery();
                       },
                       child: Container(
                         decoration: BoxDecoration(color: Colors.white),

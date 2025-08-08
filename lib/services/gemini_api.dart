@@ -21,6 +21,7 @@ Describe el contenido nutricional del alimento en esta imagen en formato JSON. I
 - descripcion (una breve descripción textual)
 
 Ejemplo de formato:
+```json
 {
   "calorias": 350,
   "proteinas_g": 20,
@@ -36,7 +37,11 @@ Ejemplo de formato:
 
       final response = await model.generateContent(content);
       final jsonString = response.text ?? '{}';
-      return json.decode(jsonString);
+      final cleanedJsonString = jsonString
+          .replaceAll('```json', '')
+          .replaceAll('```', '')
+          .trim();
+      return json.decode(cleanedJsonString);
     } catch (e) {
       print('Ocurrió un error al decodificar o en la API: $e');
       return {};
