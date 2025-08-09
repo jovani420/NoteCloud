@@ -3,6 +3,8 @@ import 'package:login/screens/screen_account.dart';
 import 'package:login/screens/screen_camera.dart';
 import 'package:login/screens/Screen_home.dart';
 import 'package:login/screens/screen_diario.dart';
+import 'package:login/services/camera_service.dart';
+import 'package:photo_manager/photo_manager.dart';
 
 class ScreenMain extends StatefulWidget {
   const ScreenMain({super.key});
@@ -14,11 +16,13 @@ class ScreenMain extends StatefulWidget {
 class _ScreenMainState extends State<ScreenMain> {
   int _selectedIndex = 0;
 
+  
+
   static const List<Widget> _widgetOptions = <Widget>[
-     ScreenHome(),
-     ScreenCamera(),
-     ScreenDiario(),
-     ScreenAccount(),
+    ScreenHome(),
+    ScreenCamera(),
+    ScreenDiario(),
+    ScreenAccount(),
   ];
 
   @override
@@ -34,7 +38,7 @@ class _ScreenMainState extends State<ScreenMain> {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home, size: 35,),
+            selectedIcon: Icon(Icons.home, size: 35),
             label: '',
           ),
           NavigationDestination(
@@ -42,12 +46,14 @@ class _ScreenMainState extends State<ScreenMain> {
             selectedIcon: Icon(Icons.screenshot, size: 35),
             label: '',
           ),
-          NavigationDestination(icon: Icon(Icons.book_outlined), 
-          selectedIcon: Icon(Icons.book, size: 35,),
-          label: ""),
+          NavigationDestination(
+            icon: Icon(Icons.book_outlined),
+            selectedIcon: Icon(Icons.book, size: 35),
+            label: "",
+          ),
           NavigationDestination(
             icon: Icon(Icons.account_box_outlined),
-            selectedIcon: Icon(Icons.account_box, size: 35,),
+            selectedIcon: Icon(Icons.account_box, size: 35),
             label: '',
           ),
         ],

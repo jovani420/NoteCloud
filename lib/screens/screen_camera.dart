@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:login/screens/screen_details_food.dart';
 import 'package:login/services/gemini_api.dart';
 
+
 class ScreenCamera extends StatefulWidget {
   const ScreenCamera({super.key});
 
@@ -15,6 +16,8 @@ class ScreenCamera extends StatefulWidget {
 class _ScreenCameraState extends State<ScreenCamera> {
   late CameraController cameraController;
   late Future<void> _initializeControllerFuture;
+  String? urlImage;
+
   bool isLoading = false;
   File? _selectedImage;
   final geminiApi = GeminiApi();
@@ -62,6 +65,8 @@ class _ScreenCameraState extends State<ScreenCamera> {
     }
   }
 
+
+
   Future<void> _pickImageFromGallery() async {
     //Acede a galeria y almacena fotografia de la misma
     final pickedFile = await ImagePicker().pickImage(
@@ -78,6 +83,7 @@ class _ScreenCameraState extends State<ScreenCamera> {
           ),
         );
       });
+      
     }
   }
 
@@ -145,31 +151,21 @@ class _ScreenCameraState extends State<ScreenCamera> {
                     padding: const EdgeInsets.all(20.0),
                     child: GestureDetector(
                       onTap: () async {
-                        // Lógica para tomar una foto.
                         await _takePicture();
                       },
                       child: Container(
-                        height: 55,
-                        width: 55,
+                        height: 50,
+                        width: 50,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(50),
-                          border: Border.all(
-                            width: 2,
-                            color: Color.fromRGBO(255, 67, 42, 1),
-                          ),
                           color: Colors.white,
                         ),
-                        child: Center(
-                          child: Icon(
-                            Icons.camera,
-                            color: Color.fromRGBO(255, 67, 42, 1),
-                            size: 50,
-                          ),
-                        ),
+                        child: Icon(Icons.camera, size: 45, color: Colors.grey),
                       ),
                     ),
                   ),
                 ),
+
                 Align(
                   alignment: Alignment.bottomRight,
                   child: Padding(

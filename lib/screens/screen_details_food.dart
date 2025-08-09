@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:login/screens/screen_camera.dart';
 import 'package:login/services/gemini_api.dart';
+import 'package:login/services/upload_data.dart';
 
 class ScreenDetailsFood extends StatefulWidget {
   final File? imageFile;
@@ -14,7 +16,29 @@ class ScreenDetailsFood extends StatefulWidget {
 
 class _ScreenDetailsFoodState extends State<ScreenDetailsFood> {
   final geminiApi = GeminiApi();
+  final uploadData = DatabaseHelper();
   bool _activeSave = false;
+
+  Future<void> insertarMacronutrientes(
+    Map<String, dynamic> datosNutricionales,
+  ) async {
+    final dbHelper = DatabaseHelper();
+
+    final db = await dbHelper.database;
+    await dbHelper.createTableForUser(db);
+    final List<Map<String, dynamic>> registros = await dbHelper
+        .obtenerRegistros();
+    print(registros);
+
+    // Usa un archivo real
+    //  final foto =  await dbHelper.getBytesFromImageFile(imageFile!);
+    // Insertamos los datos usando la función corregida
+    int valor = await dbHelper.insertarDatosNutricionales(datosNutricionales);
+
+    if (valor != -1 && valor > 0) {
+      print("Bien por el codigo");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +59,6 @@ class _ScreenDetailsFoodState extends State<ScreenDetailsFood> {
             // Si el Future se completa, muestra los datos
             // `snapshot.data` es el Map que la función devolvió
             Map<String, dynamic> datos = snapshot.data!;
-
             return Stack(
               children: [
                 SizedBox(
@@ -100,12 +123,19 @@ class _ScreenDetailsFoodState extends State<ScreenDetailsFood> {
                                   Row(
                                     children: [
                                       IconButton(
-                                        onPressed: () {
+                                        onPressed: () async {
                                           setState(() {
                                             _activeSave = !_activeSave;
                                           });
+                                          datos['time'] = DateTime.now().toIso8601String();
+                                          await insertarMacronutrientes(datos);
+                                          print(datos);
                                         },
-                                        icon: _activeSave ? Icon(Icons.calendar_month) : Icon(Icons.calendar_month_outlined),
+                                        icon: _activeSave
+                                            ? Icon(Icons.calendar_month)
+                                            : Icon(
+                                                Icons.calendar_month_outlined,
+                                              ),
                                       ),
                                     ],
                                   ),
