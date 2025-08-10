@@ -26,7 +26,7 @@ class _MainAppState extends State<MainApp> {
     return MaterialApp(
       title: "Login",
       debugShowCheckedModeBanner: false,
-      home: ScreenLogin(),
+      home: ScreenLogin()
     );
   }
 }

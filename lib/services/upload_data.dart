@@ -7,6 +7,8 @@ import 'package:path/path.dart';
 
 class DatabaseHelper {
   static Database? _database;
+  //Nombre de la ruta de la base de datos.
+  String path = "";
 
   String? getCurrentUserId() {
     // Obtén la instancia de FirebaseAuth
@@ -27,9 +29,12 @@ class DatabaseHelper {
 
   Future<Database> _initDB(String filePath) async {
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, filePath);
-
+    path = join(dbPath, filePath);
     return await openDatabase(path, version: 1);
+  }
+
+  void deleteDatabaseFile() async {
+    await deleteDatabase(path);
   }
 
   Future<Uint8List> getBytesFromImageFile(File miFotoFile) async {
@@ -44,7 +49,9 @@ class DatabaseHelper {
   }
 
   // 6. Ejemplo de cómo usar la base de datos para insertar datos
-  Future<int> insertarDatosNutricionales(Map<String, dynamic> macronutrientes) async {
+  Future<int> insertarDatosNutricionales(
+    Map<String, dynamic> macronutrientes,
+  ) async {
     final db = await database; // Obtiene la instancia de la base de datos
     final tableNutricional =
         'user_${getCurrentUserId()}'; // Construye el nombre de la tabla

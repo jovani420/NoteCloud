@@ -300,9 +300,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       GestureDetector(
-                                        onTap: () async {
-                                         
-                                        },
+                                        onTap: () async {},
                                         child: Image.asset(
                                           "assets/images/apple.png",
                                         ),

@@ -23,8 +23,8 @@ class GoogleAuth {
       );
 
       await _auth.signInWithCredential(authCredential);
+
       return true;
-      
     } on FirebaseAuthException catch (e) {
       print(e);
     }
@@ -32,8 +32,14 @@ class GoogleAuth {
     return false;
   }
 
-  googleSignOut() async {
-    await _auth.signOut();
-    await _googleSignIn.signOut();
+  Future<bool> googleSignOut() async {
+    try {
+      await _auth.signOut();
+      await _googleSignIn.signOut();
+      return true;
+    } catch (e) {
+      print("Ocurrio un problema $e");
+    }
+    return false;
   }
 }

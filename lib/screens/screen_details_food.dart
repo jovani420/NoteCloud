@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:login/screens/screen_camera.dart';
 import 'package:login/services/gemini_api.dart';
@@ -16,28 +15,19 @@ class ScreenDetailsFood extends StatefulWidget {
 
 class _ScreenDetailsFoodState extends State<ScreenDetailsFood> {
   final geminiApi = GeminiApi();
-  final uploadData = DatabaseHelper();
+  final dbUpload = DatabaseHelper();
   bool _activeSave = false;
 
   Future<void> insertarMacronutrientes(
     Map<String, dynamic> datosNutricionales,
   ) async {
-    final dbHelper = DatabaseHelper();
-
-    final db = await dbHelper.database;
-    await dbHelper.createTableForUser(db);
-    final List<Map<String, dynamic>> registros = await dbHelper
-        .obtenerRegistros();
-    print(registros);
-
+    final db = await dbUpload.database;
+    await dbUpload.createTableForUser(db);
+    //Obtiene todos los elementos de una tabla
+    // await uploadData.obtenerRegistros();
     // Usa un archivo real
-    //  final foto =  await dbHelper.getBytesFromImageFile(imageFile!);
     // Insertamos los datos usando la función corregida
-    int valor = await dbHelper.insertarDatosNutricionales(datosNutricionales);
-
-    if (valor != -1 && valor > 0) {
-      print("Bien por el codigo");
-    }
+    await dbUpload.insertarDatosNutricionales(datosNutricionales);
   }
 
   @override
@@ -127,9 +117,13 @@ class _ScreenDetailsFoodState extends State<ScreenDetailsFood> {
                                           setState(() {
                                             _activeSave = !_activeSave;
                                           });
-                                          datos['time'] = DateTime.now().toIso8601String();
+                                          datos['time'] = DateTime.now()
+                                              .toIso8601String();
+                                          datos['foto'] = await DatabaseHelper()
+                                              .getBytesFromImageFile(
+                                                widget.imageFile!,
+                                              );
                                           await insertarMacronutrientes(datos);
-                                          print(datos);
                                         },
                                         icon: _activeSave
                                             ? Icon(Icons.calendar_month)

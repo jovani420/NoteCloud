@@ -3,8 +3,7 @@ import 'package:login/screens/screen_account.dart';
 import 'package:login/screens/screen_camera.dart';
 import 'package:login/screens/Screen_home.dart';
 import 'package:login/screens/screen_diario.dart';
-import 'package:login/services/camera_service.dart';
-import 'package:photo_manager/photo_manager.dart';
+
 
 class ScreenMain extends StatefulWidget {
   const ScreenMain({super.key});
