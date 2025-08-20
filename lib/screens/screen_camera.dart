@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:login/screens/screen_details_food.dart';
 import 'package:login/services/gemini_api.dart';
-
+import 'package:login/utils/last_galery.dart';
 
 class ScreenCamera extends StatefulWidget {
   const ScreenCamera({super.key});
@@ -20,12 +20,19 @@ class _ScreenCameraState extends State<ScreenCamera> {
 
   bool isLoading = false;
   File? _selectedImage;
+  File? _lastImage;
   final geminiApi = GeminiApi();
+  final lastGalery = GalleryService();
 
   @override
   void initState() {
     super.initState();
+    _recibLastPhoto();
     _initializeControllerFuture = _initializeCamera();
+  }
+
+  Future<void> _recibLastPhoto() async {
+   _lastImage = await lastGalery.getLastImageFromGallery();
   }
 
   Future<void> _initializeCamera() async {
@@ -65,8 +72,6 @@ class _ScreenCameraState extends State<ScreenCamera> {
     }
   }
 
-
-
   Future<void> _pickImageFromGallery() async {
     //Acede a galeria y almacena fotografia de la misma
     final pickedFile = await ImagePicker().pickImage(
@@ -83,7 +88,6 @@ class _ScreenCameraState extends State<ScreenCamera> {
           ),
         );
       });
-      
     }
   }
 
@@ -178,8 +182,8 @@ class _ScreenCameraState extends State<ScreenCamera> {
                         decoration: BoxDecoration(color: Colors.white),
                         width: 50,
                         height: 50,
-                        child: _selectedImage != null
-                            ? Image.file(_selectedImage!, fit: BoxFit.cover)
+                        child: _lastImage != null
+                            ? Image.file(_lastImage!, fit: BoxFit.cover)
                             : Icon(Icons.image),
                       ),
                     ),
