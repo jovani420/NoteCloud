@@ -171,45 +171,8 @@ class _ScreenLoginState extends State<ScreenLogin> {
                           SizedBox(height: 12),
                           SizedBox(
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
+                              mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                SizedBox(
-                                  child: Row(
-                                    children: [
-                                      Checkbox(
-                                        checkColor: Color.fromRGBO(
-                                          255,
-                                          67,
-                                          42,
-                                          1,
-                                        ),
-                                        activeColor: Colors.transparent,
-                                        visualDensity: VisualDensity(
-                                          horizontal: -4,
-                                          vertical: -4,
-                                        ),
-
-                                        value: rememberPassword,
-                                        onChanged: (recordar) {
-                                          setState(() {
-                                            rememberPassword =
-                                                recordar ?? false;
-                                          });
-                                        },
-                                      ),
-
-                                      Text(
-                                        "Recordar",
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontFamily: "poppins_light",
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
                                 GestureDetector(
                                   onTap: () {
                                     Navigator.push(
